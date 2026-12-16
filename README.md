@@ -26,10 +26,10 @@ leichter fällt.
 -----
 
 Cheat Sheet Download von:
-hups://www.atlassian.com/git/tutorials/atlassian-git-cheatsheet
+www.atlassian.com/git/tutorials/atlassian-git-cheatsheet
 
 Und auch gleich noch eine Hilfe für die Linux/Bash:
-hups://cheatography.com/brice/cheat-sheets/linux-grundbefehle/
+cheatography.com/brice/cheat-sheets/linux-grundbefehle/
 
 Aus Vorlesung 7: https://moodle.studiumdigitale.uni-frankfurt.de/moodle/pluginfile.php/1015028/mod_resource/content/1/GPR_7_git.pdf
 
