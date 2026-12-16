@@ -1,0 +1,29 @@
+class Student:
+    def __init__(
+        self,
+        name: str = "",
+        lat: float = 0,
+        lon: float = 0,
+        time: tuple[str, str] = ("HH:MM", "HH:MM"),
+    ) -> None:
+        self.name = name
+        self.lat = lat
+        self.lon = lon
+        self.time = time
+
+    def get_dict(self) -> dict[str, dict]:
+        """Erhalte den Studenten in standardisierter dict-Form:
+
+        {name (str): {"lat": float, "lon": float, "time": (start (str), end (str))}}
+
+        Returns:
+            dict[str, dict]: Student in dict-Form
+        """
+        data_dict = {"lat": self.lat, "lon": self.lon, "time": self.time}
+
+        return {self.name: data_dict}
+
+
+class Candidate:
+    def __init__(self) -> None:
+        pass
