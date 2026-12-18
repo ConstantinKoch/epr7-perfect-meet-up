@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Meet-up</name>
+<Style id="studentStyle"><IconStyle><color>ffff0000</color></IconStyle></Style>
+<Style id="minSumStyle"><IconStyle><color>ff0000ff</color></IconStyle></Style>
+<Style id="minimaxStyle"><IconStyle><color>ff00ff00</color></IconStyle></Style>
+<Style id="lineStyle"><LineStyle><color>ff00ff00</color><width>2</width></LineStyle></Style>
+<Placemark><name>Anna</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.579282185670976,50.13613480109235,0</coordinates></Point></Placemark>
+<Placemark><name>Ben</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.672569871052247,50.10917153518411,0</coordinates></Point></Placemark>
+<Placemark><name>Lisa</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.711883676494605,50.08854806185367,0</coordinates></Point></Placemark>
+<Placemark><name>Moritz</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.605210307051767,50.07591503442601,0</coordinates></Point></Placemark>
+<Placemark><name>Sandra</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.55835088632878,50.11238970819126,0</coordinates></Point></Placemark>
+<Placemark><name>Theo</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.795664775489993,50.09937780881533,0</coordinates></Point></Placemark>
+<Placemark><name>Emma</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.765533034359565,50.15224782259901,0</coordinates></Point></Placemark>
+<Placemark><name>Paul</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.622838048298462,50.24692593302721,0</coordinates></Point></Placemark>
+<Placemark><name>Felix</name><styleUrl>#studentStyle</styleUrl><Point><coordinates>8.669173258044612,50.18163265776158,0</coordinates></Point></Placemark>
+<Placemark><name>MinSum: Cafeteria_Dasein</name><styleUrl>#minSumStyle</styleUrl><Point><coordinates>8.669108089297223,50.128514405792785,0</coordinates></Point></Placemark>
+<Placemark><name>Minimax: Cafe_Hochform</name><styleUrl>#minimaxStyle</styleUrl><Point><coordinates>8.645067612575577,50.13136823395679,0</coordinates></Point></Placemark>
+<Placemark><name>Linie zu Anna</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.579282185670976,50.13613480109235,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Ben</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.672569871052247,50.10917153518411,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Lisa</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.711883676494605,50.08854806185367,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Moritz</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.605210307051767,50.07591503442601,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Sandra</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.55835088632878,50.11238970819126,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Theo</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.795664775489993,50.09937780881533,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Emma</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.765533034359565,50.15224782259901,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Paul</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.622838048298462,50.24692593302721,0</coordinates></LineString></Placemark>
+<Placemark><name>Linie zu Felix</name><styleUrl>#lineStyle</styleUrl><LineString><coordinates>8.645067612575577,50.13136823395679,0 8.669173258044612,50.18163265776158,0</coordinates></LineString></Placemark>
+</Document>
+</kml>

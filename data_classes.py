@@ -25,5 +25,12 @@ class Student:
 
 
 class Candidate:
-    def __init__(self) -> None:
-        pass
+    def __init__(self, name: str, lat: float, lon: float, start: str, end: str) -> None:
+        self.name = name
+        self.lat = lat
+        self.lon = lon
+        self.start = start
+        self.end = end
+
+    def get_tuple(self) -> tuple:
+        return (self.name, self.lat, self.lon, self.start, self.end)
