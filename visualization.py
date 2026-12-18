@@ -1,2 +1,47 @@
-def export_kml(students, min_sum_candidate, minimax_candidate, filename: str = "result") -> None:
+import unittest
+from pathlib import Path
+
+from data_classes import Candidate, Student
+
+
+def export_kml(
+    students: list[Student],
+    min_sum_candidate: Candidate,
+    minimax_candidate: Candidate,
+    filename: str = "result",
+) -> None:
+    kml_string = """<?xml version="1.0" encoding="UTF-8"?>
+        <kml xmlns="http://www.opengis.net/kml/2.2">
+        <Document>
+        <name>Meet-up</name>
+        <Style id="studentStyle"><IconStyle><color>ffff0000</color></IconStyle></Style>
+        <Style id="minSumStyle"><IconStyle><color>ff0000ff</color></IconStyle></Style>
+        <Style id="minimaxStyle"><IconStyle><color>ff00ff00</color></IconStyle></Style>
+        <Style id="lineStyle">
+            <LineStyle><color>ff00ff00</color><width>2</width></LineStyle>
+        </Style>"""
+
+    for student in students:
+        kml_string += f"""<Placemark><name>{student.name}</name><styleUrl>#studentStyle</styleUrl>
+        <Point><coordinates>{student.lon},{student.lat},0</coordinates>
+        </Point></Placemark>"""
+
+    kml_string += f"""<Placemark><name>MinSum: {min_sum_candidate.name}</name><styleUrl>#minSumStyle
+    </styleUrl><Point><coordinates>{min_sum_candidate.lon},{min_sum_candidate.lat},0</coordinates>
+    </Point></Placemark>
+    <Placemark><name>Minimax: {minimax_candidate.name}</name><styleUrl>#minSumStyle
+    </styleUrl><Point><coordinates>{minimax_candidate.lon},{minimax_candidate.lat},0</coordinates>
+    </Point></Placemark>"""
+
+    for student in students:
+        kml_string += f"""<Placemark><name>Linie zu {student.name}</name><styleUrl>#lineStyle
+        </styleUrl><LineString><coordinates>{minimax_candidate.lon},{minimax_candidate.lat},0
+        {student.lon},{student.lat},0</coordinates></LineString></Placemark>"""
+
+    kml_string += "</Document></kml>"
+
+    Path(f"{filename}.kml").write_text(kml_string, encoding="utf-8")
+
+
+class KmlTester(unittest.TestCase):
     pass
