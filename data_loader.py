@@ -1,5 +1,6 @@
 """Load students and candidates from a CSV file."""
 
+
 def load_data(path):
     """Read students and candidates from a CSV file."""
     students = {}
@@ -30,16 +31,11 @@ def load_data(path):
             end = parts[4]
 
             if section == "students":
-                students[name] = {
-                     "lat": lat,
-                     "lon": lon,
-                     "time": (start, end)
-                }
+                students[name] = {"lat": lat, "lon": lon, "time": (start, end)}
             elif section == "candidates":
-                candidates.append(
-                    (name, lat, lon, start, end)
-                )
+                candidates.append((name, lat, lon, start, end))
     return students, candidates
+
 
 if __name__ == "__main__":
     students, candidates = load_data("meetup.csv")
