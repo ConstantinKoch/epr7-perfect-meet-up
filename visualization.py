@@ -1,4 +1,3 @@
-import unittest
 from pathlib import Path
 
 from data_classes import Candidate, Student
@@ -43,5 +42,16 @@ def export_kml(
     Path(f"{filename}.kml").write_text(kml_string, encoding="utf-8")
 
 
-class KmlTester(unittest.TestCase):
-    pass
+def main():
+    export_kml(
+        [
+            Student("Noah", 27.5555, 90.54, ("00:00", "12:00")),
+            Student("Nah0", 20.5555, 40.54, ("03:00", "13:00")),
+        ],
+        Candidate("bar", 10, 10, "10:00", "12:00"),
+        Candidate("Bib", 12, 12, "04:00", "05:00"),
+    )
+
+
+if __name__ == "__main__":
+    main()
