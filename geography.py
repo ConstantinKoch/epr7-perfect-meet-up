@@ -30,7 +30,7 @@ def distance(lat1: float, lon1: float, lat2: float, lon2: float, mode: str = "ai
     delta_lat = lat2_rad - lat1_rad
     delta_lon = lon2_rad - lon1_rad
 
-    intermediate_val = math.cos(lat1_rad) * math.cos(lat2_rad) * (math.sin(delta_lon) ** 2)
+    intermediate_val = math.cos(lat1_rad) * math.cos(lat2_rad) * (math.sin(delta_lon / 2) ** 2)
     intermediate_val += math.sin(delta_lat / 2) ** 2
     intermediate_val = 2 * math.asin(math.sqrt(intermediate_val))
 
