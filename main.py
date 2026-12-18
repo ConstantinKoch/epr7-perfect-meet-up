@@ -17,7 +17,7 @@ def run_planner(filepath: Path) -> None:
     minimax_meet = find_optimal(filtered_candidates, students)
 
 
-def main():
+def main() -> None:
     print("Hallo, lass uns das perfekte Meet Up planen!")
     file_dir = Path(__file__).resolve().parent  # Ordner der aktuellen Python-Datei
     csv_path = file_dir / "blubb/bla.csv"
