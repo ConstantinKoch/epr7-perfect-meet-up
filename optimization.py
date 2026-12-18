@@ -78,7 +78,7 @@ def _find_optimal_recursive(candidates, students):
     else:
         return best_right
       
-  def find_optimal(candidates, students):
+def find_optimal(candidates, students):
     """Return the candidate with the smallest maximum distance."""
     if len(candidates) == 0:
         return None
