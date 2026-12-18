@@ -1,3 +1,14 @@
+from typing import TypedDict
+
+
+class StudentData(TypedDict):
+    """Describes the structure of student data."""
+
+    lat: float
+    lon: float
+    time: tuple[str, str]
+
+
 class Student:
     def __init__(
         self,
@@ -22,6 +33,9 @@ class Student:
         data_dict = {"lat": self.lat, "lon": self.lon, "time": self.time}
 
         return {self.name: data_dict}
+
+
+type CandidateData = tuple[str, float, float, str, str]
 
 
 class Candidate:
