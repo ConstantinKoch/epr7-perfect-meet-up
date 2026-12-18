@@ -1,4 +1,6 @@
-def load_data(path)
+"""Load students and candidates from a CSV file."""
+
+def load_data(path):
     """Read students and candidates from a CSV file."""
     students = {}
     candidates = []
