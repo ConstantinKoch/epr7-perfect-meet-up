@@ -60,6 +60,7 @@ def main():
 if __name__ == "__main__":
     main()
 
+    # Test 1: Check format
     path = Path("result.kml")
     assert path.is_file()
 
@@ -68,5 +69,23 @@ if __name__ == "__main__":
     assert "MinSum: bar" in content
     assert "Minimax: Bib" in content
     assert content.count("<LineString>") == 2
+
+    # Test 2: Single student
+    students = [Student("Anna", 50.1, 8.6, ("09:00", "12:00"))]
+    cafe = Candidate("Cafe", 50.2, 8.7, "08:00", "18:00")
+    library = Candidate("Library", 50.3, 8.8, "08:00", "18:00")
+
+    export_kml("result", students, cafe, library)
+    content = path.read_text(encoding="utf-8")
+
+    assert content.count("<LineString>") == 1
+    assert content.count("<Point>") == 3
+
+    # Test 3: Identical optimal meeting points
+    export_kml("result", students, cafe, cafe)
+    content = path.read_text(encoding="utf-8")
+
+    assert "MinSum: Cafe" in content
+    assert "Minimax: Cafe" in content
 
     print("All visualization checks passed.")

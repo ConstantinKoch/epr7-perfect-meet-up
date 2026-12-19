@@ -98,4 +98,47 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Test student parser
+    anna: StudentData = {
+        "lat": 50.1,
+        "lon": 8.6,
+        "time": ("09:00", "12:00"),
+    }
+    ben: StudentData = {
+        "lat": 51.0,
+        "lon": 8.7,
+        "time": ("10:00", "14:00"),
+    }
+
+    student_cases = [
+        {},
+        {"Anna": anna},
+        {"Anna": anna, "Ben": ben},
+    ]
+
+    for data in student_cases:
+        parsed = _parse_students(data)
+
+        assert len(parsed) == len(data)
+
+        for student in parsed:
+            assert student.get_dict() == {student.name: data[student.name]}
+
+    # Test candidate parser
+    cafe: CandidateData = ("Cafe", 50.1, 8.6, "08:00", "18:00")
+    library: CandidateData = ("Library", 51.0, 8.7, "09:00", "20:00")
+
+    candidate_cases = [
+        [],
+        [cafe],
+        [cafe, library],
+    ]
+
+    for candidates in candidate_cases:
+        parsed_candidates = _parse_candidates(candidates)
+
+        assert [candidate.get_tuple() for candidate in parsed_candidates] == candidates
+
+    print("All parser tests passed.")
+
     main()
