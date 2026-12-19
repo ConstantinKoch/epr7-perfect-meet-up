@@ -1,3 +1,7 @@
+"""Kombiniert die anderen Module um eine Pipeline von auslesen, über optimale Kandidaten finden,
+zum .kml-Export
+"""
+
 from pathlib import Path
 
 from data_classes import Candidate, CandidateData, Student, StudentData
@@ -11,6 +15,14 @@ from visualization import export_kml
 def _parse_students(
     students: dict[str, StudentData],
 ) -> list[Student]:
+    """Parses a Student objects from a list of dict
+
+    Args:
+        students (dict[str, StudentData]): student data in dict form
+
+    Returns:
+        list[Student]: List of Student objects
+    """
     try:
         parsed_students: list[Student] = [
             Student(name, data["lat"], data["lon"], data["time"])
@@ -23,6 +35,14 @@ def _parse_students(
 
 
 def _parse_candidates(candidates: list[CandidateData]) -> list[Candidate]:
+    """Parses a Candidate objects from a list
+
+    Args:
+        candidates: list[CandidateData]: candidate data in list form
+
+    Returns:
+        list[Candidate]: List of Student objects
+    """
     try:
         parsed_candidates: list[Candidate] = [
             Candidate(name, lat, lon, start, end) for name, lat, lon, start, end in candidates
@@ -34,7 +54,13 @@ def _parse_candidates(candidates: list[CandidateData]) -> list[Candidate]:
 
 
 def run_planner(filepath: Path) -> None:
-    print("Lets go")
+    """Bekommt einen Dateipfad und liest die .csv Datei an der Stelle ein. Dann werden über
+    Zeitfilter und min_sum sowie minimax optimale Kandidaten ausgerechnet und am Schluss als
+    als .kml exportiert und in der Konsole ausgegeben
+
+    Args:
+        filepath (Path): Pfad zur .csv-Datei
+    """
     students, candidates = load_data(filepath)
     filtered_candidates = filter_by_time(candidates, students)
     min_meet = find_min_sum(filtered_candidates, students)
@@ -53,7 +79,8 @@ def run_planner(filepath: Path) -> None:
         for student in parsed_students
     )
 
-    export_kml(parsed_students, p_min, p_minimax)
+    result = str(Path(__file__).resolve().parent / "result")
+    export_kml(result, parsed_students, p_min, p_minimax)
 
     print(f"MinSum: {p_min.name}")
     print(f"Gesamtdistanz: {total_distance:.2f} km")
@@ -63,6 +90,7 @@ def run_planner(filepath: Path) -> None:
 
 
 def main() -> None:
+    """Entry function for run_planner(), calculates the current directory"""
     print("Hallo, lass uns das perfekte Meet Up planen!")
     file_dir = Path(__file__).resolve().parent  # Ordner der aktuellen Python-Datei
     csv_path = file_dir / "Beispiel_csv_kml/meetup.csv"

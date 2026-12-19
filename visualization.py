@@ -4,10 +4,10 @@ from data_classes import Candidate, Student
 
 
 def export_kml(
+    filename: str,
     students: list[Student],
     min_sum_candidate: Candidate,
     minimax_candidate: Candidate,
-    filename: str = "result",
 ) -> None:
     kml_string = """<?xml version="1.0" encoding="UTF-8"?>
         <kml xmlns="http://www.opengis.net/kml/2.2">
@@ -25,10 +25,10 @@ def export_kml(
         <Point><coordinates>{student.lon},{student.lat},0</coordinates>
         </Point></Placemark>"""
 
-    kml_string += f"""<Placemark><name>MinSum: {min_sum_candidate.name}</name><styleUrl>#minSumStyle
-    </styleUrl><Point><coordinates>{min_sum_candidate.lon},{min_sum_candidate.lat},0</coordinates>
-    </Point></Placemark>
-    <Placemark><name>Minimax: {minimax_candidate.name}</name><styleUrl>#minSumStyle
+    kml_string += f"""<Placemark><name>MinSum: {min_sum_candidate.name}</name>
+    <styleUrl>#minSumStyle</styleUrl><Point><coordinates>{min_sum_candidate.lon},
+    {min_sum_candidate.lat},0</coordinates></Point></Placemark>
+    <Placemark><name>Minimax: {minimax_candidate.name}</name><styleUrl>#minimaxStyle
     </styleUrl><Point><coordinates>{minimax_candidate.lon},{minimax_candidate.lat},0</coordinates>
     </Point></Placemark>"""
 
@@ -44,6 +44,7 @@ def export_kml(
 
 def main():
     export_kml(
+        "result",
         [
             Student("Noah", 27.5555, 90.54, ("00:00", "12:00")),
             Student("Nah0", 20.5555, 40.54, ("03:00", "13:00")),
