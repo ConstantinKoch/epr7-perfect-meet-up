@@ -8,7 +8,7 @@ from typing import TypedDict
 
 
 class StudentData(TypedDict):
-    """Beschreibt die Struktur von student data."""
+    """Describes the structure of student data."""
 
     lat: float
     lon: float
@@ -16,6 +16,8 @@ class StudentData(TypedDict):
 
 
 class Student:
+    """Represent a student and their availability."""
+
     def __init__(
         self,
         name: str = "",
@@ -23,18 +25,19 @@ class Student:
         lon: float = 0,
         time: tuple[str, str] = ("HH:MM", "HH:MM"),
     ) -> None:
+        """Initialize a student."""
         self.name = name
         self.lat = lat
         self.lon = lon
         self.time = time
 
     def get_dict(self) -> dict[str, dict]:
-        """Erhalte den Studenten in standardisierter dict-Form:
+        """Get a student as dict:
 
         {name (str): {"lat": float, "lon": float, "time": (start (str), end (str))}}
 
         Returns:
-            dict[str, dict]: Student in dict-Form
+            dict[str, dict]: Student as dict
         """
         data_dict = {"lat": self.lat, "lon": self.lon, "time": self.time}
 
@@ -45,7 +48,10 @@ type CandidateData = tuple[str, float, float, str, str]
 
 
 class Candidate:
+    """Represent a potential meeting point."""
+
     def __init__(self, name: str, lat: float, lon: float, start: str, end: str) -> None:
+        """Initialize a meeting point."""
         self.name = name
         self.lat = lat
         self.lon = lon
@@ -53,6 +59,7 @@ class Candidate:
         self.end = end
 
     def get_tuple(self) -> tuple:
+        """Return the candidate as a tuple."""
         return (self.name, self.lat, self.lon, self.start, self.end)
 
 
