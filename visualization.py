@@ -1,8 +1,11 @@
-from pathlib import Path
+"""Visualize meeting points and student locations using KML."""
 
 __author__ = "9064885, Koch, 8636788, Kontai"
 __credits__ = """Thanks to ChatGPT for assistance with project structure,
             debugging, test cases, and documentation."""
+
+from pathlib import Path
+
 from data_classes import Candidate, Student
 
 
@@ -12,7 +15,7 @@ def export_kml(
     min_sum_candidate: Candidate,
     minimax_candidate: Candidate,
 ) -> None:
-
+    """Export students and optimal meeting points to a KML file."""
     kml_string = """<?xml version="1.0" encoding="UTF-8"?>
         <kml xmlns="http://www.opengis.net/kml/2.2">
         <Document>

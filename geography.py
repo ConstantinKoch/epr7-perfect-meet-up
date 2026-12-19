@@ -1,8 +1,10 @@
-import math
+"""Calculate geographic distances using the Haversine formula."""
 
 __author__ = "9064885, Koch, 8636788, Kontai"
 __credits__ = """Thanks to ChatGPT for assistance with project structure,
             debugging, test cases, and documentation."""
+
+import math
 
 
 def distance(lat1: float, lon1: float, lat2: float, lon2: float, mode: str = "air") -> float:
