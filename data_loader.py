@@ -1,5 +1,7 @@
 """Load students and candidates from a CSV file."""
 
+from pathlib import Path
+
 
 def load_data(path):
     """Read students and candidates from a CSV file."""
@@ -38,7 +40,8 @@ def load_data(path):
 
 
 if __name__ == "__main__":
-    students, candidates = load_data("meetup.csv")
+    path = Path(__file__).resolve().parent
+    students, candidates = load_data(path / "Beispiel_csv_kml" / "meetup.csv")
 
     # Test 1: Check the number of students
     assert len(students) == 9
