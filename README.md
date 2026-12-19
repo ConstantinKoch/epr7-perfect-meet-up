@@ -36,7 +36,7 @@ Die Funktion run_planner() verbindet die einzelnen Programmmodule. Zunächst wer
 
 Für die weitere Verarbeitung werden die Daten in Objekte der Klassen Student und Candidate umgewandelt. Die Ergebnisse werden als KML-Datei exportiert und zusammen mit den jeweiligen Optimierungswerten in der Konsole ausgegeben. Falls kein geeigneter Treffpunkt verfügbar ist, wird eine entsprechende Fehlermeldung ausgegeben.
 
-### Annahmen
+## Annahmen
 
 * Die Eingabedaten liegen im vorgegebenen CSV-Format vor.
 * Die Zeitangaben entsprechen dem Format HH:MM.
@@ -44,3 +44,10 @@ Für die weitere Verarbeitung werden die Daten in Objekte der Klassen Student un
 * Die dargestellten Verbindungslinien entsprechen Luftlinien und nicht tatsächlichen Verkehrswegen.
 * Bei einer leeren Kandidatenliste geben beide Optimierungsfunktionen None zurück.
 * Bei gleichen Optimierungswerten wird der zuerst auftretende Kandidat ausgewählt.
+
+## Ausführung
+
+Das Programm wird mit Python 3.12 oder neuer über `python main.py` gestartet. Als Eingabedatei wird
+`Beispiel_csv_kml/meetup.csv` verwendet. Bei erfolgreicher Berechnung wird die Datei `result.kml`
+im Programmverzeichnis erzeugt, welche in einem KML-kompatiblen Kartenprogramm geöffnet werden
+kann.
