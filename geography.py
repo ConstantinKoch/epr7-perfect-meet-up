@@ -37,3 +37,13 @@ def distance(lat1: float, lon1: float, lat2: float, lon2: float, mode: str = "ai
     distance: float = intermediate_val * radius
 
     return distance
+
+
+if __name__ == "__main__":
+    assert distance(50, 8, 50, 8) == 0
+
+    assert math.isclose(distance(0, 0, 0, 1), 111.1949, abs_tol=0.001)
+
+    assert math.isclose(distance(0, 0, 0, 180), 20015.0868, abs_tol=0.001)
+
+    print("All geography tests passed.")

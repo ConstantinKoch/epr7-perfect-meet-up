@@ -9,6 +9,7 @@ def export_kml(
     min_sum_candidate: Candidate,
     minimax_candidate: Candidate,
 ) -> None:
+
     kml_string = """<?xml version="1.0" encoding="UTF-8"?>
         <kml xmlns="http://www.opengis.net/kml/2.2">
         <Document>
@@ -26,8 +27,9 @@ def export_kml(
         </Point></Placemark>"""
 
     kml_string += f"""<Placemark><name>MinSum: {min_sum_candidate.name}</name>
-    <styleUrl>#minSumStyle</styleUrl><Point><coordinates>{min_sum_candidate.lon},
-    {min_sum_candidate.lat},0</coordinates></Point></Placemark>
+    <styleUrl>#minSumStyle</styleUrl><Point>
+    <coordinates>{min_sum_candidate.lon},{min_sum_candidate.lat},0</coordinates>
+    </Point></Placemark>
     <Placemark><name>Minimax: {minimax_candidate.name}</name><styleUrl>#minimaxStyle
     </styleUrl><Point><coordinates>{minimax_candidate.lon},{minimax_candidate.lat},0</coordinates>
     </Point></Placemark>"""
@@ -39,10 +41,11 @@ def export_kml(
 
     kml_string += "</Document></kml>"
 
-    Path(f"{filename}.kml").write_text(kml_string, encoding="utf-8")
+    Path(filename).with_suffix(".kml").write_text(kml_string, encoding="utf-8")
 
 
 def main():
+    """Erstellt eine Test-.kml-datei für testing."""
     export_kml(
         "result",
         [
@@ -56,3 +59,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    path = Path("result.kml")
+    assert path.is_file()
+
+    content = path.read_text(encoding="utf-8")
+
+    assert "MinSum: bar" in content
+    assert "Minimax: Bib" in content
+    assert content.count("<LineString>") == 2
+
+    print("All visualization checks passed.")
