@@ -1,6 +1,11 @@
 """Find optimal meeting points based on distances."""
 
+__author__ = "9064885, Koch, 8636788, Kontai"
+__credits__ = """Thanks to ChatGPT for assistance with project structure,
+            debugging, test cases, and documentation."""
+
 from geography import distance
+
 
 def find_min_sum(candidates, students):
     """Return the candidate with the smallest total distance."""
@@ -15,12 +20,7 @@ def find_min_sum(candidates, students):
 
         # Calculate the total distance for each candidate.
         for student in students.values():
-            total_distance += distance(
-                student["lat"],
-                student["lon"],
-                candidate[1],
-                candidate[2]
-            )
+            total_distance += distance(student["lat"], student["lon"], candidate[1], candidate[2])
 
         # Save the candidate with the smallest total distance.
         if total_distance < best_sum:
@@ -29,23 +29,19 @@ def find_min_sum(candidates, students):
 
     return best_candidate
 
+
 def _max_distance(candidate, students):
     """Return the largest distance to a student."""
     max_distance = 0
 
     for student in students.values():
-        current_distance = distance(
-            student["lat"],
-            student["lon"],
-            candidate[1],
-            candidate[2]
-        )
+        current_distance = distance(student["lat"], student["lon"], candidate[1], candidate[2])
 
-        if current_distance > max_distance:
-            max_distance = current_distance
+        max_distance = max(max_distance, current_distance)
 
     return max_distance
-  
+
+
 def _find_optimal_recursive(candidates, students):
     """Find the best candidate recursively."""
 
@@ -55,8 +51,7 @@ def _find_optimal_recursive(candidates, students):
 
     # Base case: Compare two candidates.
     if len(candidates) == 2:
-        if _max_distance(candidates[0], students) <= \
-                _max_distance(candidates[1], students):
+        if _max_distance(candidates[0], students) <= _max_distance(candidates[1], students):
             return candidates[0]
         else:
             return candidates[1]
@@ -72,12 +67,12 @@ def _find_optimal_recursive(candidates, students):
     best_right = _find_optimal_recursive(right, students)
 
     # Compare the results of both halves.
-    if _max_distance(best_left, students) <= \
-            _max_distance(best_right, students):
+    if _max_distance(best_left, students) <= _max_distance(best_right, students):
         return best_left
     else:
         return best_right
-      
+
+
 def find_optimal(candidates, students):
     """Return the candidate with the smallest maximum distance."""
     if len(candidates) == 0:
@@ -85,23 +80,12 @@ def find_optimal(candidates, students):
 
     return _find_optimal_recursive(candidates, students)
 
+
 if __name__ == "__main__":
     students = {
-        "Anna": {
-            "lat": 50.0,
-            "lon": 8.0,
-            "time": ("09:00", "12:00")
-        },
-        "Max": {
-            "lat": 50.0,
-            "lon": 8.0,
-            "time": ("10:00", "14:00")
-        },
-        "Lisa": {
-            "lat": 52.0,
-            "lon": 8.0,
-            "time": ("10:00", "13:00")
-        }
+        "Anna": {"lat": 50.0, "lon": 8.0, "time": ("09:00", "12:00")},
+        "Max": {"lat": 50.0, "lon": 8.0, "time": ("10:00", "14:00")},
+        "Lisa": {"lat": 52.0, "lon": 8.0, "time": ("10:00", "13:00")},
     }
 
     candidate1 = ("Cafe A", 50.0, 8.0, "08:00", "14:00")
@@ -118,21 +102,14 @@ if __name__ == "__main__":
     # Tests for _max_distance
     assert _max_distance(candidate1, {}) == 0
     assert _max_distance(candidate1, students) > 0
-    assert _max_distance(candidate2, students) < \
-        _max_distance(candidate1, students)
+    assert _max_distance(candidate2, students) < _max_distance(candidate1, students)
 
     # Tests for _find_optimal_recursive
-    assert _find_optimal_recursive(
-        [candidate1], students
-    ) == candidate1
+    assert _find_optimal_recursive([candidate1], students) == candidate1
 
-    assert _find_optimal_recursive(
-        [candidate1, candidate2], students
-    ) == candidate2
+    assert _find_optimal_recursive([candidate1, candidate2], students) == candidate2
 
-    assert _find_optimal_recursive(
-        candidates, students
-    ) == candidate2
+    assert _find_optimal_recursive(candidates, students) == candidate2
 
     # Tests for find_optimal
     assert find_optimal([], students) is None

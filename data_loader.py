@@ -1,5 +1,9 @@
 """Load students and candidates from a CSV file."""
 
+__author__ = "9064885, Koch, 8636788, Kontai"
+__credits__ = """Thanks to ChatGPT for assistance with project structure,
+            debugging, test cases, and documentation."""
+
 from pathlib import Path
 
 

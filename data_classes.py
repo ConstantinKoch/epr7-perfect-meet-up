@@ -1,3 +1,9 @@
+"""Holds classes for Student and Candidates"""
+
+__author__ = "9064885, Koch, 8636788, Kontai"
+__credits__ = """Thanks to ChatGPT for assistance with project structure,
+            debugging, test cases, and documentation."""
+
 from typing import TypedDict
 
 

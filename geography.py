@@ -1,5 +1,9 @@
 import math
 
+__author__ = "9064885, Koch, 8636788, Kontai"
+__credits__ = """Thanks to ChatGPT for assistance with project structure,
+            debugging, test cases, and documentation."""
+
 
 def distance(lat1: float, lon1: float, lat2: float, lon2: float, mode: str = "air") -> float:
     """Berechnung des Abstands zwischen zwei Koordinaten mithilfe der Haversine-Formel,

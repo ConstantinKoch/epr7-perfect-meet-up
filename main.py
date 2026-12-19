@@ -2,6 +2,10 @@
 zum .kml-Export
 """
 
+__author__ = "9064885, Koch, 8636788, Kontai"
+__credits__ = """Thanks to ChatGPT for assistance with project structure,
+            debugging, test cases, and documentation."""
+
 from pathlib import Path
 
 from data_classes import Candidate, CandidateData, Student, StudentData

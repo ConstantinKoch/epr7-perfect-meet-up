@@ -1,5 +1,8 @@
 from pathlib import Path
 
+__author__ = "9064885, Koch, 8636788, Kontai"
+__credits__ = """Thanks to ChatGPT for assistance with project structure,
+            debugging, test cases, and documentation."""
 from data_classes import Candidate, Student
 
 
