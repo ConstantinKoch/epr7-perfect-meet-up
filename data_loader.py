@@ -5,6 +5,7 @@ __credits__ = """Thanks to ChatGPT for assistance with project structure,
             debugging, test cases, and documentation."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def load_data(path):
@@ -55,5 +56,28 @@ if __name__ == "__main__":
 
     # Test 3: Check the coordinate data type
     assert isinstance(students["Anna"]["lat"], float)
+
+    with TemporaryDirectory() as tmp:
+        test_path = Path(tmp) / "test.csv"
+
+        # Test: Single entries and blank lines
+        test_path.write_text(
+            "[STUDENTS]\n\nAnna;50.1;8.6;09:00;12:00\n\n[CANDIDATES]\nCafe;50.1;8.6;08:00;18:00\n",
+            encoding="utf-8",
+        )
+
+        students, candidates = load_data(test_path)
+
+        assert len(students) == 1
+        assert len(candidates) == 1
+        assert students["Anna"]["lat"] == 50.1
+
+        # Test: Empty sections
+        test_path.write_text(
+            "[STUDENTS]\n[CANDIDATES]\n",
+            encoding="utf-8",
+        )
+
+        assert load_data(test_path) == ({}, [])
 
     print("All tests passed.")

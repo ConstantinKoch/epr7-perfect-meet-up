@@ -6,7 +6,10 @@ __author__ = "9064885, Koch, 8636788, Kontai"
 __credits__ = """Thanks to ChatGPT for assistance with project structure,
             debugging, test cases, and documentation."""
 
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from data_classes import Candidate, CandidateData, Student, StudentData
 from data_loader import load_data
@@ -144,5 +147,41 @@ if __name__ == "__main__":
         assert [candidate.get_tuple() for candidate in parsed_candidates] == candidates
 
     print("All parser tests passed.")
+
+    with TemporaryDirectory() as tmp:
+        test_path = Path(tmp) / "test.csv"
+        result = Path(__file__).resolve().parent / "result.kml"
+
+        # Test: One student at the meeting point
+        test_path.write_text(
+            "[STUDENTS]\nAnna;50.1;8.6;09:00;12:00\n[CANDIDATES]\nCafe;50.1;8.6;08:00;18:00\n",
+            encoding="utf-8",
+        )
+
+        output = StringIO()
+
+        with redirect_stdout(output):
+            run_planner(test_path)
+
+        assert "MinSum: Cafe" in output.getvalue()
+        assert "Minimax: Cafe" in output.getvalue()
+        assert output.getvalue().count("0.00 km") == 2
+
+        # Test: No suitable meeting point
+        test_path.write_text(
+            "[STUDENTS]\nAnna;50.1;8.6;09:00;12:00\n[CANDIDATES]\nCafe;50.1;8.6;13:00;18:00\n",
+            encoding="utf-8",
+        )
+
+        previous = result.read_bytes()
+        output = StringIO()
+
+        with redirect_stdout(output):
+            run_planner(test_path)
+
+        assert "Keine passende Location" in output.getvalue()
+        assert result.read_bytes() == previous
+
+    print("Additional planner tests passed.")
 
     main()

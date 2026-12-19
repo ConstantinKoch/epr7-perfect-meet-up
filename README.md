@@ -1,53 +1,5 @@
 # Das perfekte Meet-Up - EPR 7
 
-## Github
-
-Wenn du das Repo gerade im Browser siehst: Sollte sich oben rechts neben dem Text ein grüner
-Button "Code <>" befinden.
-Wenn du auf den klickst, hast du unter 'https' einen Link, den du kopieren kannst.
-
-Gehe auf der Kommandozeile in den Ordner, in dem du das Projekt haben willst, und tipp dort:
-`git clone <Link>`
-
-Dann solltest du die Dateien auch lokal haben.
-
-Wenn du dann im Ordner bist, kriegst du mit `git pull` den aktuellen Stand und kannst mit 
-`git commit -m '<Kurze Nachricht, was du getan hast>'` und dann `git push` deinen aktuellen Stand
-hochladen.
-
-Bei Fragen, meld dich jederzeit. Ich weiß, dass ist am Anfang bisschen gruselig, aber die Basics
-hat man schnell drin und dann wird es besser.
-
-Welchen Code Editor benutzt du? Viele bieten da auch eine Oberfläche an, um das einfacher zu 
-machen.
-Ansonsten hat GitHub selbst glaub ich auch eine grafische Benutzeroberfläche, falls dir das damit
-leichter fällt.
-
------
-
-Cheat Sheet Download von:
-www.atlassian.com/git/tutorials/atlassian-git-cheatsheet
-
-Und auch gleich noch eine Hilfe für die Linux/Bash:
-cheatography.com/brice/cheat-sheets/linux-grundbefehle/
-
-Aus Vorlesung 7: https://moodle.studiumdigitale.uni-frankfurt.de/moodle/pluginfile.php/1015028/mod_resource/content/1/GPR_7_git.pdf
-
-## Dateien
-
-Ich hab hier schonmal 4 Dateien angelegt.
-
-- data_loader.py - Zum Einlesen der Daten (a)
-- optimization.py - Optimierungsalgorithmen (d, e)
-- geography.py - Entfernungs-/Zeitberechnung (b, c)
-- visualization.py - KML-Ausgabe (f)
-- main.py - Hauptprogramm (g)
-
-Darf natürlich alles noch geändert werden, nur zur Orientierung.
-
-
-# Dokumentation – Das perfekte Meet-up
-
 ## Programmübersicht
 
 Das Programm dient dazu, einen geeigneten Treffpunkt für mehrere Studierende zu finden. Dabei werden sowohl die zeitliche Verfügbarkeit als auch die Entfernungen zwischen den Studierenden und den möglichen Treffpunkten berücksichtigt.
@@ -55,6 +7,10 @@ Das Programm dient dazu, einen geeigneten Treffpunkt für mehrere Studierende zu
 ### Daten einlesen – Aufgabe a)
 
 Die Funktion load_data() liest die Daten aus der CSV-Datei meetup.csv ein. Die einzelnen Werte werden durch Semikolons getrennt. Die Daten der Studierenden werden in einem Dictionary und die möglichen Treffpunkte in einer Liste von Tupeln gespeichert. Die Koordinaten werden in Float-Werte umgewandelt.
+
+### Entfernungsberechnung – Aufgabe b)
+
+Die Funktion distance() berechnet die Luftlinienentfernung zwischen zwei geografischen Koordinaten mithilfe der Haversine-Formel. Dabei werden die Koordinaten zunächst vom Gradmaß ins Bogenmaß umgerechnet. Im Gegensatz zur euklidischen Distanz berücksichtigt die Formel die Erdkrümmung. Für die Erde wird ein Radius von 6371 km angenommen. Das Ergebnis wird in Kilometern zurückgegeben.
 
 ### Zeitfilter – Aufgabe c)
 
@@ -68,10 +24,23 @@ Die Funktion find_min_sum() berechnet für jeden möglichen Treffpunkt die Summe
 
 Die Funktion find_optimal() minimiert die größte individuelle Anfahrtsdistanz. Dafür wird der Divide-and-Conquer-Ansatz verwendet. Die Kandidatenliste wird rekursiv in zwei Hälften geteilt. Anschließend werden die besten Kandidaten beider Hälften miteinander verglichen, bis der optimale Treffpunkt gefunden wird.
 
+### Visualisierung – Aufgabe f)
+
+Die Funktion export_kml() stellt die Ergebnisse in einer KML-Datei dar. Die Standorte der Studierenden werden durch blaue Marker dargestellt. Der Treffpunkt mit der minimalen Gesamtdistanz wird rot und der Minimax-Treffpunkt grün dargestellt. Zusätzlich werden Verbindungslinien zwischen dem Minimax-Treffpunkt und den Standorten aller Studierenden erzeugt.
+
+KML verwendet eine XML-basierte Struktur und erwartet geografische Koordinaten in der Reihenfolge Längengrad, Breitengrad und Höhe.
+
+### Hauptprogramm – Aufgabe g)
+
+Die Funktion run_planner() verbindet die einzelnen Programmmodule. Zunächst werden die Eingabedaten eingelesen und zeitlich ungeeignete Treffpunkte herausgefiltert. Anschließend werden mithilfe der beiden Optimierungsalgorithmen die besten Treffpunkte bestimmt.
+
+Für die weitere Verarbeitung werden die Daten in Objekte der Klassen Student und Candidate umgewandelt. Die Ergebnisse werden als KML-Datei exportiert und zusammen mit den jeweiligen Optimierungswerten in der Konsole ausgegeben. Falls kein geeigneter Treffpunkt verfügbar ist, wird eine entsprechende Fehlermeldung ausgegeben.
+
 ### Annahmen
 
 * Die Eingabedaten liegen im vorgegebenen CSV-Format vor.
 * Die Zeitangaben entsprechen dem Format HH:MM.
-* Die Entfernungen werden als Luftlinie berechnet.
+* Zeitfenster liegen innerhalb desselben Tages und überschreiten nicht Mitternacht.
+* Die dargestellten Verbindungslinien entsprechen Luftlinien und nicht tatsächlichen Verkehrswegen.
 * Bei einer leeren Kandidatenliste geben beide Optimierungsfunktionen None zurück.
 * Bei gleichen Optimierungswerten wird der zuerst auftretende Kandidat ausgewählt.
